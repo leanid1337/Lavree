@@ -23,6 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/chat.css">
 </head>
 <body>
 
@@ -70,10 +71,12 @@
             </span>
           </span></p>
           <div class="pdp-sizes" data-pdp-sizes role="radiogroup" aria-label="Size"></div>
+          <p class="pdp-size-msg" data-pdp-size-msg role="alert"></p>
           <a class="pdp-findsize" href="about.html">Find your size</a>
         </div>
 
-        <button class="pdp-cta" data-pdp-preorder>Preorder via DM</button>
+        <button class="pdp-cta" data-pdp-order data-chat-text="order">Order in chat</button>
+        <button type="button" class="dm-link pdp-dm" data-pdp-preorder data-chat-text="viaInstagram">or order via Instagram</button>
         <p class="pdp-note">Made to order in Prague · ships worldwide</p>
 
         <div class="accordion">
@@ -106,5 +109,6 @@
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
   <script src="js/pdp.js"></script>
+  <script src="js/chat.js"></script>
 </body>
 </html>

@@ -144,12 +144,37 @@
       });
       b.classList.add("is-active");
       b.setAttribute("aria-checked", "true");
+      sizeMsg.textContent = "";
     });
 
-    /* preorder */
-    document.querySelector("[data-pdp-preorder]").addEventListener("click", function () {
-      L.bag.add(p.id);
+    /* order: the chat takes it, Instagram stays as the second way */
+    var sizeMsg = document.querySelector("[data-pdp-size-msg]");
+    function chosen() {
+      var size = sizesWrap.querySelector(".is-active");
+      return {
+        id: p.id,
+        color: swWrap.querySelector(".is-active").getAttribute("data-color"),
+        size: size ? size.getAttribute("data-size") : ""
+      };
+    }
+    function viaInstagram() {
+      L.bag.add(chosen());
       L.openPreorderModal(p.name);
+    }
+    document.querySelector("[data-pdp-order]").addEventListener("click", function () {
+      if (!L.chat) { viaInstagram(); return; } /* chat.js did not load */
+      var item = chosen();
+      if (!item.size) {
+        sizeMsg.textContent = L.chat.text("pickSize");
+        var first = sizesWrap.querySelector("button:not(:disabled)");
+        if (first) {
+          first.focus({ preventScroll: true });
+          first.scrollIntoView({ block: "center" });
+        }
+        return;
+      }
+      L.chat.orderItems([item]);
     });
+    document.querySelector("[data-pdp-preorder]").addEventListener("click", viaInstagram);
   });
 })();

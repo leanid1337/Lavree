@@ -1092,6 +1092,9 @@ body.hero-dark .slide-dots button::before { background: var(--cream); }
   border-bottom: 1px solid var(--hairline);
   padding-bottom: 2px;
 }
+.pdp-size-msg { font-size: 15px; color: var(--bordeaux); }
+.pdp-size-msg:not(:empty) { margin-top: 14px; }
+.pdp-size-msg:not(:empty) + .pdp-findsize { margin-top: 10px; }
 .pdp-findsize:hover { color: var(--bordeaux); border-color: var(--bordeaux); }
 
 /* Info tooltip — small (i) icon by the price / size that opens a note
@@ -1154,6 +1157,22 @@ body.hero-dark .slide-dots button::before { background: var(--cream); }
   transition: background .3s var(--ease);
 }
 .pdp-cta:hover { background: var(--blue); }
+/* the quiet second way to order, under the main button */
+.dm-link {
+  display: block; width: fit-content;
+  min-height: 44px; line-height: 44px;
+  margin: 0 auto; padding: 0 8px;
+  font-size: 15px; letter-spacing: 0.04em;
+  color: var(--indigo);
+  text-decoration: underline;
+  text-decoration-color: var(--hairline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: color .25s var(--ease);
+}
+.dm-link:hover { color: var(--bordeaux); }
+.pdp-dm { margin-top: 8px; }
+.pdp-dm + .pdp-note { margin-top: 4px; }
 .pdp-note {
   margin-top: 14px; font-size: 15px; color: var(--indigo);
   letter-spacing: 0.06em; text-align: center;
@@ -1212,6 +1231,13 @@ body.hero-dark .slide-dots button::before { background: var(--cream); }
 .modal__close svg { width: 18px; height: 18px; stroke: var(--blue); fill: none; stroke-width: 1.2; }
 .modal__box h3 { font-size: 24px; letter-spacing: 0.1em; }
 .modal__box p { margin: 14px 0 26px; font-size: 13px; color: var(--ink); }
+.modal__box .dm-link { margin-top: 8px; font-size: 13px; }
+.modal__items { list-style: none; margin-top: 18px; border-top: 1px solid var(--hairline-soft); }
+.modal__items li {
+  padding: 10px 0;
+  font-size: 14px;
+  border-bottom: 1px solid var(--hairline-soft);
+}
 .modal__box .btn-dark {
   display: inline-flex; align-items: center; justify-content: center;
   background: var(--ink); color: var(--milk);

@@ -162,11 +162,20 @@
   };
   L.bag = {
     key: "lavree_bag",
-    all: function () { return readList(this.key); },
-    add: function (id) {
+    /* items are { id, color, size }; bags filled earlier hold bare ids */
+    all: function () {
+      return readList(this.key).map(function (x) {
+        return typeof x === "string" ? { id: x } : x;
+      });
+    },
+    add: function (item) {
       var list = this.all();
-      list.push(id);
+      list.push(item);
       writeList(this.key, list);
+      updateCounts();
+    },
+    clear: function () {
+      writeList(this.key, []);
       updateCounts();
     }
   };
@@ -391,11 +400,20 @@
         '<div class="modal__backdrop" data-modal-close></div>' +
         '<div class="modal__box">' +
           '<button class="modal__close" aria-label="Close" data-modal-close>' + ICONS.close + '</button>' +
+          '<div data-modal-dm>' +
           '<h3 class="serif">Preorder via DM</h3>' +
           '<p data-modal-text>Every LAVRÉE piece is handmade to order in Prague. ' +
             'Send us a message on Instagram with the item and size — we will confirm timing and shipping worldwide.</p>' +
           '<a class="btn-dark" href="https://www.instagram.com/lavree.studio/" target="_blank" rel="noopener">Open Instagram</a>' +
           '<span class="modal__handle">@lavree.studio</span>' +
+          '</div>' +
+          '<div data-modal-bag hidden>' +
+          '<h3 class="serif" data-chat-text="bagTitle"></h3>' +
+          '<ul class="modal__items" data-bag-items></ul>' +
+          '<p data-bag-text></p>' +
+          '<button type="button" class="btn-dark" data-bag-order data-modal-close data-chat-text="order"></button>' +
+          '<a class="dm-link" href="https://www.instagram.com/lavree.studio/" target="_blank" rel="noopener" data-chat-text="viaInstagram"></a>' +
+          '</div>' +
         '</div>' +
       '</div>';
     document.body.insertAdjacentHTML("beforeend", html);
@@ -411,8 +429,33 @@
         "DM us “" + productName + "” with your size on Instagram — " +
         "we will confirm timing and worldwide shipping.";
     }
+    showModal(modal, false);
+  };
+
+  function showModal(modal, bag) {
+    modal.querySelector("[data-modal-dm]").hidden = bag;
+    modal.querySelector("[data-modal-bag]").hidden = !bag;
     modal.classList.add("is-open");
     document.body.style.overflow = "hidden";
+  }
+
+  /* the bag: its items go to the chat as one order, Instagram stays as a link */
+  L.openBagModal = function () {
+    var modal = document.querySelector("[data-modal]");
+    if (!modal) return;
+    if (!L.chat) { L.openPreorderModal(); return; } /* chat.js did not load */
+    var list = modal.querySelector("[data-bag-items]");
+    var items = L.bag.all().filter(function (item) { return L.productById(item.id); });
+    list.textContent = "";
+    items.forEach(function (item) {
+      var li = document.createElement("li");
+      li.textContent = L.chat.describe(item);
+      list.appendChild(li);
+    });
+    list.hidden = !items.length;
+    modal.querySelector("[data-bag-text]").textContent =
+      L.chat.text(items.length ? "bagText" : "bagEmpty");
+    showModal(modal, true);
   };
 
   function closeModal() {
@@ -566,7 +609,9 @@
       }
 
       var bagBtn = t.closest("[data-bag]");
-      if (bagBtn) L.openPreorderModal();
+      if (bagBtn) L.openBagModal();
+      /* emptied once handed over, or a later bag would order the same again */
+      if (t.closest("[data-bag-order]") && L.chat.orderItems(L.bag.all())) L.bag.clear();
 
       var acc = t.closest("[data-accordion]");
       if (acc) {
